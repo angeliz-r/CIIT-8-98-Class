@@ -1,0 +1,30 @@
+:root {
+    -unity-font-style: normal;
+}
+
+.header {
+    color: rgb(255, 255, 255);
+    font-size: 70px;
+    -unity-font-style: bold;
+    -unity-font-definition: url("project://database/Assets/Art%20Assets/UI/Font/Kenney%20Future.ttf?fileID=12800000&guid=5601512c241797940870a5cbfa1b3924&type=3#Kenney Future");
+    -unity-text-align: upper-center;
+    white-space: nowrap;
+    -unity-text-outline-width: 0;
+}
+
+.button {
+    -unity-font-definition: url("project://database/Assets/Art%20Assets/UI/Font/Kenney%20Mini%20Square.ttf?fileID=12800000&guid=7e13aafaa7ede1343b979f45754b620d&type=3#Kenney Mini Square");
+    color: rgb(0, 0, 0);
+    -unity-text-align: middle-center;
+    font-size: 35px;
+    width: 30%;
+    aspect-ratio: auto;
+    height: 10%;
+    right: auto;
+    -unity-font-style: normal;
+    background-image: url("project://database/Assets/Art%20Assets/UI/button_rectangle_depth_gradient.png?fileID=2800000&guid=586dcb09b30a51a448e9a7ddb6627073&type=3#button_rectangle_depth_gradient");
+    background-size: 100% 100%;
+    align-self: center;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}

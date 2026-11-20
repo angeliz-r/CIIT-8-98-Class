@@ -1,0 +1,97 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+public class PlayerMovement2D : MonoBehaviour
+{
+    [Header("Movement")]
+    public float moveSpeed = 5f;
+
+    private Vector2 moveInput;
+    private Rigidbody2D playerRB;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
+
+    [Header("Jump")]
+    public float jumpPower = 30f;
+    public LayerMask groundLayer;
+    public Transform groundCheck;
+
+    private bool IsJumping = false;
+    private bool IsOnGround;
+
+    void Start()
+    {
+        //Get the needed components from the player's own properties
+        playerRB = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        //update movement
+        Vector2 movement = new Vector2(moveInput.x, 0);
+        playerRB.linearVelocity = new Vector2 (movement.x * moveSpeed, playerRB.linearVelocity.y);
+
+        //flip sprite
+        Flip(moveInput.x);
+
+        //idle if no movement
+        if (moveInput.x == 0 && IsGrounded())
+        {
+            animator.SetBool("IsWalking", false);
+            animator.SetBool("IsJumping", false);
+        }
+
+        //check if jump can be performed
+        if (IsJumping && IsGrounded())
+        {
+            playerRB.linearVelocity = new Vector2(playerRB.linearVelocity.x, jumpPower);
+
+            //animator settings
+            animator.SetBool("IsJumping", true);
+            animator.SetBool("IsWalking", false);
+
+            //sfx
+            AudioManager.Instance.PlaySFX("jump");
+
+            IsJumping = false;
+        }
+    }
+
+    private void OnMove(InputValue value)
+    {
+        moveInput = value.Get<Vector2>();
+    }
+
+    private void OnJump (InputValue value)
+    {
+        if (value.isPressed)
+        {
+            IsJumping = true;
+        }
+
+    }
+
+    private void Flip(float moveInputX)
+    {
+        
+        if (moveInputX > 0)
+        {
+            spriteRenderer.flipX = false;
+            animator.SetBool("IsWalking", true);
+        }
+        else
+        {
+            spriteRenderer.flipX = true;
+            animator.SetBool("IsWalking", true);
+        }
+     }
+
+    private bool IsGrounded()
+    {
+        RaycastHit2D hit = Physics2D.Raycast(groundCheck.position, Vector2.down, 0.1f, groundLayer);
+        IsOnGround = hit.collider != null;
+        return IsOnGround;
+    }
+}
