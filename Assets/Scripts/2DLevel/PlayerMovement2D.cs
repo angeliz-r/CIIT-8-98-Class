@@ -29,20 +29,37 @@ public class PlayerMovement2D : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //update movement
-        Vector2 movement = new Vector2(moveInput.x, 0);
-        playerRB.linearVelocity = new Vector2 (movement.x * moveSpeed, playerRB.linearVelocity.y);
+        //check if sprite is walking
+        CheckWalkingState();
+        //check if sprite is idle
+        CheckIdleState(moveInput.x);
 
-        //flip sprite
-        Flip(moveInput.x);
+        CheckJumpingState(jumpPower);
+    }
 
+    private void CheckIdleState (float moveInputX)
+    {
         //idle if no movement
-        if (moveInput.x == 0 && IsGrounded())
+        if (moveInputX == 0 && IsGrounded())
         {
             animator.SetBool("IsWalking", false);
             animator.SetBool("IsJumping", false);
         }
 
+    }
+
+    private void CheckWalkingState()
+    {
+        //update movement
+        Vector2 movement = new Vector2(moveInput.x, 0);
+        playerRB.linearVelocity = new Vector2(movement.x * moveSpeed, playerRB.linearVelocity.y);
+
+        //flip sprite
+        Flip(moveInput.x);
+    }
+
+    private void CheckJumpingState(float jumpPower)
+    {
         //check if jump can be performed
         if (IsJumping && IsGrounded())
         {
@@ -57,20 +74,6 @@ public class PlayerMovement2D : MonoBehaviour
 
             IsJumping = false;
         }
-    }
-
-    private void OnMove(InputValue value)
-    {
-        moveInput = value.Get<Vector2>();
-    }
-
-    private void OnJump (InputValue value)
-    {
-        if (value.isPressed)
-        {
-            IsJumping = true;
-        }
-
     }
 
     private void Flip(float moveInputX)
@@ -93,5 +96,19 @@ public class PlayerMovement2D : MonoBehaviour
         RaycastHit2D hit = Physics2D.Raycast(groundCheck.position, Vector2.down, 0.1f, groundLayer);
         IsOnGround = hit.collider != null;
         return IsOnGround;
+    }
+
+    private void OnMove(InputValue value)
+    {
+        moveInput = value.Get<Vector2>();
+    }
+
+    private void OnJump(InputValue value)
+    {
+        if (value.isPressed)
+        {
+            IsJumping = true;
+        }
+
     }
 }
