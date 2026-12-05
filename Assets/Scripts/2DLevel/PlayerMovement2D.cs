@@ -12,6 +12,9 @@ public class PlayerMovement2D : MonoBehaviour
 
     [Header("Jump")]
     public float jumpPower = 30f;
+    private bool canDoubleJump = false;
+    private int maxJumps = 1;
+    private int jumpsRemaining = 0;
     public LayerMask groundLayer;
     public Transform groundCheck;
 
@@ -61,7 +64,7 @@ public class PlayerMovement2D : MonoBehaviour
     private void CheckJumpingState(float jumpPower)
     {
         //check if jump can be performed
-        if (IsJumping && IsGrounded())
+        if (IsJumping && IsGrounded() && jumpsRemaining > 0)
         {
             playerRB.linearVelocity = new Vector2(playerRB.linearVelocity.x, jumpPower);
 
@@ -71,8 +74,25 @@ public class PlayerMovement2D : MonoBehaviour
 
             //sfx
             AudioManager.Instance.PlaySFX("jump");
-
+            --jumpsRemaining;
             IsJumping = false;
+        }
+        else if (IsJumping && jumpsRemaining > 0)
+        {
+            playerRB.linearVelocity = new Vector2(playerRB.linearVelocity.x, jumpPower);
+
+            //animator settings
+            animator.SetBool("IsJumping", true);
+            animator.SetBool("IsWalking", false);
+
+            //sfx
+            AudioManager.Instance.PlaySFX("jump");
+            --jumpsRemaining;
+            IsJumping = false;
+        }
+        else if (IsGrounded() && playerRB.linearVelocity.y <= 0.01f)
+        {
+            jumpsRemaining = maxJumps;
         }
     }
 
@@ -110,5 +130,14 @@ public class PlayerMovement2D : MonoBehaviour
             IsJumping = true;
         }
 
+    }
+
+    public void ToggleDoubleJump (bool status)
+    {
+        canDoubleJump = status;
+        if (canDoubleJump)
+            maxJumps = 2;
+        else
+            maxJumps = 1;
     }
 }

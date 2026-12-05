@@ -9,6 +9,7 @@ public class PlayerStats : MonoBehaviour
     public TextMeshProUGUI coinsNum;
     [SerializeField] int playerScore = 0;
     [SerializeField] int playerLives = 3;
+    public PostProcessManager postProcessManager;
 
     private Animator animator;
     private SpriteRenderer spriteRenderer;
@@ -36,7 +37,6 @@ public class PlayerStats : MonoBehaviour
 
     public void TemporaryImmunity()
     {
-
         if (playerIsHit)
         {
             Debug.Log("player hit!");
@@ -69,6 +69,15 @@ public class PlayerStats : MonoBehaviour
         spriteRenderer.color = currentColor;
         playerIsHit = true;
         DamageCooldown(hitCooldown);
+
+        if (playerLives == 1)
+        {
+            postProcessManager.SetDangerPostProcess(true);
+        }
+        else
+        {
+            postProcessManager.SetDangerPostProcess(false);
+        }
 
         gameManager.GameOver(); // check if game over
         livesNum.text = "Lives: " + playerLives.ToString(); //update UI

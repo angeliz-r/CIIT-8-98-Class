@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/2D Game/2DWORLD.unity
     guid: 86f88756485749b49bf8865f66e13847
   - enabled: 1
+    path: Assets/Scenes/2D Game/2DWORLD_STATUS.unity
+    guid: 00f7995444e2d104a88d2affbdb536a5
+  - enabled: 1
     path: Assets/Scenes/3D Game/3DWORLD_MENU.unity
     guid: e39ead29eca936540b026e8795731323
   - enabled: 1

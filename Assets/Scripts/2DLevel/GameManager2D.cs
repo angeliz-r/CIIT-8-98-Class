@@ -7,6 +7,7 @@ public class GameManager2D : MonoBehaviour
 {
     public static GameManager2D Instance;
     public PlayerStats playerStatus;
+    public bool isWin;
     private void OnEnable()
     {
         Instance = this; //create a running instance of Sample Game Manager
@@ -54,12 +55,19 @@ public class GameManager2D : MonoBehaviour
             AudioManager.Instance.PlaySFX("death");
             //lose
             //set win/lose status
-            SceneManager.LoadScene("2DWORLD_MENU"); // go back to the main menu
+            isWin = false;
+            SceneManager.LoadScene("2DWORLD_STATUS"); // go back to the main menu
             return true;
         }
         else
         {
             return false;
         }
+    }
+
+    public void WinGame()
+    {
+        isWin = true;
+        SceneManager.LoadScene("2DWORLD_STATUS");
     }
 }

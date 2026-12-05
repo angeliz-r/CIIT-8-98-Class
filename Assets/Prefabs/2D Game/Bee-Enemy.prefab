@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageComponent
   damageAmount: 1
+  damageTarget: PLayer
 --- !u!58 &1429466232829620490
 CircleCollider2D:
   m_ObjectHideFlags: 0
