@@ -17,10 +17,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/2D Game/2DWORLD_STATUS.unity
     guid: 00f7995444e2d104a88d2affbdb536a5
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/3D Game/3DWORLD_MENU.unity
     guid: e39ead29eca936540b026e8795731323
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/3D Game/3DWORLD.unity
     guid: 85d097c06c8c9b6458c2a833464cc984
   m_configObjects:
